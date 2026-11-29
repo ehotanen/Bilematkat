@@ -35,6 +35,69 @@ input[type=radio],input[type=checkbox]{width:auto}
 .logo{width:32px;height:32px;flex:none;font-size:26px;line-height:1;border:0;background:none;padding:0;cursor:pointer}
 .ev.done{background:var(--gr)}
 .yr.past{background:var(--pyr)}
+.md>*{flex-shrink:0}
+.p-hd.pbg-aurora,.pbgt.pbg-aurora{background:linear-gradient(120deg,#0f766e,#22c55e,#7c3aed,#0369a1);background-size:300% 300%;animation:pbgmove 8s ease infinite}
+.p-hd.pbg-sunset,.pbgt.pbg-sunset{background:linear-gradient(160deg,#9f1239,#ea580c 60%,#a16207)}
+.p-hd.pbg-neon,.pbgt.pbg-neon{background:radial-gradient(circle at 80% 0%,#db2777,transparent 55%),linear-gradient(135deg,#0f0c29,#4c1d95);text-shadow:0 0 8px #f0abfc,0 0 2px #fff}
+.p-hd.pbg-candy,.pbgt.pbg-candy{background:radial-gradient(circle,rgba(255,255,255,.3) 3px,transparent 4px) 0 0/22px 22px,linear-gradient(135deg,#be185d,#7c3aed)}
+.p-hd.pbg-galaxy,.pbgt.pbg-galaxy{background:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 60% 75%,#fff,transparent),radial-gradient(2px 2px at 85% 22%,#fff,transparent),radial-gradient(1px 1px at 40% 55%,#fff,transparent),radial-gradient(ellipse at 30% 0%,#6d28d9,transparent 65%),#0b0720}
+.p-hd.pbg-forest,.pbgt.pbg-forest{background:repeating-linear-gradient(100deg,rgba(255,255,255,.07) 0 6px,transparent 6px 14px),linear-gradient(160deg,#14532d,#166534 50%,#0f766e)}
+.p-hd.pbg-fire,.pbgt.pbg-fire{background:linear-gradient(0deg,#7f1d1d,#dc2626,#ea580c,#7f1d1d);background-size:100% 300%;animation:pbgy 3s ease-in-out infinite alternate}
+.p-hd.pbg-ocean,.pbgt.pbg-ocean{background:repeating-radial-gradient(circle at 50% 130%,rgba(255,255,255,.18) 0 8px,transparent 8px 18px),linear-gradient(160deg,#0c4a6e,#0369a1 60%,#0e7490)}
+.p-hd.pbg-rainbow,.pbgt.pbg-rainbow{background:linear-gradient(90deg,#be123c,#c2410c,#a16207,#15803d,#0369a1,#6d28d9,#be123c);background-size:300% 100%;animation:pbgmove 6s linear infinite}
+.p-hd.pbg-disco,.pbgt.pbg-disco{background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.45),transparent 25%),conic-gradient(from 45deg,#be123c,#7c3aed,#0369a1,#047857,#a16207,#be123c)}
+.p-hd.pbg-retro,.pbgt.pbg-retro{background:repeating-linear-gradient(0deg,rgba(255,255,255,.2) 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 1px,transparent 1px 22px),linear-gradient(180deg,#2e1065,#9d174d 55%,#c2410c)}
+.p-hd.pbg-camo,.pbgt.pbg-camo{background:radial-gradient(circle at 20% 30%,#4d5a2a 0 14%,transparent 15%),radial-gradient(circle at 70% 25%,#2a3318 0 16%,transparent 17%),radial-gradient(circle at 45% 75%,#6b6b3a 0 15%,transparent 16%),radial-gradient(circle at 88% 80%,#2a3318 0 13%,transparent 14%),#3a431e;background-size:120px 120px}
+.p-hd.pbg-stripes,.pbgt.pbg-stripes{background:repeating-linear-gradient(45deg,#be123c 0 14px,#7f1d1d 14px 28px)}
+.p-hd.pbg-checker,.pbgt.pbg-checker{background:conic-gradient(#1c1917 25%,#b45309 0 50%,#1c1917 0 75%,#b45309 0) 0 0/36px 36px}
+.p-hd.pbg-lava,.pbgt.pbg-lava{background:radial-gradient(circle at 20% 80%,#f97316 0 18%,transparent 19%),radial-gradient(circle at 75% 30%,#e11d48 0 20%,transparent 21%),radial-gradient(circle at 50% 55%,#a21caf 0 16%,transparent 17%),#4c0519;background-size:200% 200%;animation:pbgl 9s ease-in-out infinite}
+.p-hd.pbg-ice,.pbgt.pbg-ice{background:linear-gradient(160deg,#075985,#0284c7 60%,#0e7490)}
+.p-hd.pbg-gold,.pbgt.pbg-gold{background:linear-gradient(135deg,#fbbf24,#fde68a 45%,#f59e0b 70%,#fbbf24)}
+.p-hd.pbg-sauna,.pbgt.pbg-sauna{background:repeating-linear-gradient(90deg,#92400e 0 38px,#6b2f0b 38px 40px),linear-gradient(#a16207,#92400e)}
+@keyframes pbgmove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes pbgy{0%{background-position:50% 0%}100%{background-position:50% 100%}}
+@keyframes pbgl{0%{background-position:0 0}50%{background-position:100% 100%}100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.p-hd,.pbgt{animation:none!important}}
+.p-card .p-hd.pbg-gold{color:#1c1917;text-shadow:none}.p-card .p-hd.pbg-gold .p-tt{background:rgba(255,255,255,.6);color:#1c1917}
+.bgp{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;cursor:pointer;margin:0;font-weight:600}.bgp input{display:none}
+.pbgt{display:block;width:76px;height:54px;border-radius:12px;border:3px solid var(--card);box-shadow:0 0 0 1px var(--bd)}.bgp input:checked+.pbgt{box-shadow:0 0 0 3px var(--tx)}
+.pill[aria-pressed=true]{background:var(--oks);color:var(--okt);border-color:var(--okt)}
+.p-card .p-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;text-align:left;padding:10px 12px 8px;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.p-card .p-av{width:64px;height:64px;margin:0;font-size:38px;box-shadow:0 0 0 3px rgba(255,255,255,.9);flex:none}
+.p-who{position:relative;z-index:1;flex:1;min-width:0}
+.p-card .p-nm{font-size:20px;line-height:1.15}
+.p-card .p-tt{margin-top:3px;padding:1px 10px;font-size:12px}
+.p-card .medals{flex:1 1 100%;justify-content:flex-start;gap:9px;margin-top:2px;padding-bottom:10px}
+.p-card .medal{width:28px;height:28px;font-size:15px;border-width:2px}
+.p-card .medal::after{bottom:-8px;width:12px;height:9px}
+.p-sls{display:grid;gap:10px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.p-sls input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:12px;min-height:12px;padding:0;margin:12px 0;border:0;border-radius:6px;background:linear-gradient(90deg,var(--c),var(--bd));cursor:pointer}
+.p-sls input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid var(--c);box-shadow:0 1px 5px rgba(0,0,0,.45)}
+.p-sls input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--c)}
+.p-leg{background:var(--bg);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;line-height:1.35}
+.p-info>div:last-child:nth-child(odd){grid-column:1/-1}
+.cms{display:flex;flex-direction:column;gap:4px;margin-top:2px;padding-top:6px;border-top:1px dashed rgba(0,0,0,.35)}
+.cm{background:rgba(255,255,255,.6);color:#1c1917;border-radius:8px;padding:3px 6px;font-size:12px;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.p-card{border-radius:18px;overflow:hidden;border:1px solid var(--bd);background:var(--card)}
+.p-hd{position:relative;overflow:hidden;color:#fff;text-align:center;padding:20px 14px 12px;cursor:pointer;background:var(--c);background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 55%,#000))}
+.p-av{position:relative;z-index:1;width:96px;height:96px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:56px;line-height:1;background:rgba(255,255,255,.22);box-shadow:0 0 0 4px rgba(255,255,255,.9);cursor:pointer}
+.p-nm{position:relative;z-index:1;font-size:24px;font-weight:800;overflow-wrap:anywhere;cursor:pointer}
+.p-tt{position:relative;z-index:1;display:inline-block;margin-top:4px;padding:3px 12px;border-radius:99px;background:rgba(0,0,0,.35);font-weight:600;font-size:13px;cursor:pointer}
+.p-hd.fx-glow .p-av{animation:pglow 2s ease-in-out infinite}@keyframes pglow{50%{box-shadow:0 0 0 4px #fff,0 0 30px 12px rgba(255,225,130,.95)}}
+.p-hd.fx-sparkle::before,.p-hd.fx-stars::before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 72% 18%,#fff,transparent),radial-gradient(3px 3px at 88% 62%,#fff,transparent),radial-gradient(2px 2px at 30% 82%,#fff,transparent),radial-gradient(2px 2px at 8% 60%,#fff,transparent);animation:ptw 1.6s ease-in-out infinite alternate}
+.p-hd.fx-stars::after{content:"⭐ ✨ ⭐";position:absolute;top:8px;right:12px;letter-spacing:6px;font-size:14px;animation:ptw 1.6s ease-in-out infinite alternate}
+@keyframes ptw{from{opacity:.2}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.p-av,.p-hd::before,.p-hd::after{animation:none!important}}
+.medals{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px;padding-bottom:14px;cursor:pointer}
+.medal{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:radial-gradient(circle at 30% 30%,#fff,#fde68a);border:3px solid #d97706;box-shadow:0 2px 6px rgba(0,0,0,.4);color:#1c1917;flex:none}
+.medal::after{content:"";position:absolute;bottom:-11px;left:50%;width:16px;height:12px;transform:translateX(-50%);background:#be123c;clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%);z-index:-1}
+.medal.lock{filter:grayscale(1);opacity:.75}
+.p-bd{padding:14px;display:flex;flex-direction:column;gap:12px}.p-sl{margin:0;text-align:center;font-style:italic;overflow-wrap:anywhere;cursor:pointer}
+.p-bar{height:10px;border-radius:6px;background:var(--bd);overflow:hidden;margin:4px 0}.p-bar i{display:block;height:100%;background:var(--c)}
+.p-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.p-tile{background:var(--bg);border-radius:12px;padding:8px 2px}.p-tile b{display:block;font-size:20px}
+.p-info{display:grid;grid-template-columns:1fr 1fr;gap:8px}.p-info>div{background:var(--bg);border-radius:12px;padding:8px 10px;overflow-wrap:anywhere;cursor:pointer;border:1px dashed var(--bd)}.p-info>div:hover,.p-sl:hover{border-color:var(--mut)}.p-info span{display:block}
+.sw2 input,.fxp input{display:none}.sw2 span{display:block;width:44px;height:44px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--bd);cursor:pointer}.sw2 input:checked+span{box-shadow:0 0 0 3px var(--tx)}
+.fxp span{display:inline-block;padding:8px 14px;border:1px solid var(--bd);border-radius:99px;font-weight:600;cursor:pointer}.fxp input:checked+span{background:var(--oks);color:var(--okt);border-color:var(--okt)}
 .cork{background:linear-gradient(135deg,#c9a672,#b58b55);border-radius:14px;padding:18px 12px 12px;box-shadow:inset 0 2px 10px rgba(0,0,0,.35)}
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 12px}
 .note{position:relative;display:flex;flex-direction:column;gap:6px;min-height:110px;padding:14px 10px 10px;background:#fef08a;color:#1c1917;border-radius:3px 3px 14px 3px;box-shadow:0 3px 8px rgba(0,0,0,.35);cursor:pointer;text-align:left;overflow-wrap:anywhere}
@@ -117,11 +180,39 @@ const imgField=(e,lbl='Kuvat (esim. kutsun kuva)',vid=false)=>`${(e.media||[]).l
 const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 const ratePill=e=>{const r=(e.comments||[]).map(x=>x.rating);if(!r.length)return e.rating?`<span class="pill wa">★ ${e.rating}/5</span>`:'';return`<span class="pill wa">★ ${(r.reduce((a,b)=>a+b,0)/r.length).toFixed(1)}/5 (${r.length})</span>`};
 const cmtHTML=e=>{const c=e.comments||[];return`<div class="col"><b class="sm">💬 Palaute (${c.length})</b>${c.map(x=>{const w=mem(x.memberId);return`<div class="card col" style="padding:10px"><div class="row sp"><span>${av(w,26)} <b>${esc(w.name)}</b> <span class="pill wa">${stars(x.rating)}</span></span><span class="sm">${fd(x.date)}${x.edited?' · muokattu':''}</span></div>${x.text?`<p style="white-space:pre-wrap">${esc(x.text)}</p>`:''}${x.media?.length?`<div class="row">${x.media.map(m=>m.type==='v'?`<video class="mi" controls preload="none" playsinline data-mid="${m.id}" data-n="${m.n}"></video>`:`<img class="mi" data-a="zoom" ${m.u?`src="${m.u}"`:`data-mid="${m.id}" data-n="${m.n}"`} alt="" title="${esc(m.name)}">`).join('')}</div>`:''}<div class="row"><button class="btn" data-a="editc" data-id="${e.id}" data-c="${x.id}">✏️ Muokkaa</button><button class="btn" data-a="delc" data-id="${e.id}" data-c="${x.id}">🗑️ Poista palaute</button></div></div>`}).join('')}</div>`};
+const cmsHTML=i=>{const cs=i.comments||[];if(!cs.length)return'';return`<div class="cms">${cs.length>3?`<div class="sm">… ${cs.length-3} aiempaa kommenttia (napauta lappua)</div>`:''}${cs.slice(-3).map(x=>{const u=mem(x.memberId);return`<div class="cm">${av(u,16)}<b>${esc(u.name)}:</b> ${esc(x.text)}</div>`}).join('')}</div>`};
 const noteHTML=i=>{const w=mem(i.memberId),c=(i.comments||[]).length;
-return`<div class="note" role="button" tabindex="0" data-a="idea" data-id="${i.id}"><span class="pin">📌</span><div class="sm">${av(w,22)}<b>${esc(w.name)}</b></div>${i.text?`<p>${esc(i.text)}</p>`:''}${(i.media||[]).length?`<div class="row" style="gap:4px">${i.media.slice(0,3).map(m=>mTag(m,false)).join('')}</div>`:''}<div class="sm row sp"><span>${fd(i.date)}</span><span>💬 ${c}</span></div></div>`};
+return`<div class="note" role="button" tabindex="0" data-a="idea" data-id="${i.id}"><span class="pin">📌</span><div class="sm">${av(w,22)}<b>${esc(w.name)}</b></div>${i.text?`<p>${esc(i.text)}</p>`:''}${(i.media||[]).length?`<div class="row" style="gap:4px">${i.media.slice(0,3).map(m=>mTag(m,false)).join('')}</div>`:''}${cmsHTML(i)}<div class="sm row sp"><span>${fd(i.date)}</span><span>💬 ${c}</span></div></div>`};
 const boardHTML=()=>{const I=S.ideas||[],closed=S.boardClosed,L=S.ideaAll?I:I.slice(0,6);
 return`<div class="card col"><div class="row sp" data-a="board" style="cursor:pointer"><b>📌 Ilmoitustaulu <span class="sm">(${I.length} ideaa)</span></b><span class="row"><button class="btn p" data-a="newidea">＋ Lisää idea</button><button class="btn" data-a="board" aria-label="${closed?'Avaa':'Sulje'} ilmoitustaulu">${closed?'▾ Avaa':'▴ Sulje'}</button></span></div>
 ${closed?'':`<div class="cork">${L.length?`<div class="board">${L.map(noteHTML).join('')}</div>`:'<div class="note" style="max-width:260px;margin:auto;transform:none"><span class="pin">📌</span><p>Ei vielä ideoita. Paina “Lisää idea” ja ripusta ensimmäinen lappu!</p></div>'}</div>${I.length>6?`<button class="btn" data-a="ideaall">${S.ideaAll?'Näytä vain uusimmat':'Näytä kaikki ('+I.length+')'}</button>`:''}`}</div>`};
+const COL=['#b45309','#047857','#0369a1','#7c3aed','#be123c','#0f766e','#4338ca','#a21caf'];
+const FX=[['none','Ei tehostetta'],['sparkle','✨ Kimallus'],['glow','🔥 Hehku'],['stars','⭐ Tähdet']];
+const TT=['Saunakuningas','Grillimestari','Aamuvirkku','Yöpöllö','Tunnelmanluoja'];
+const ROLES=['Kokki','Grillaaja','DJ','Valokuvaaja','Saunamestari','Vahtimestari','Tarinankertoja'];
+const BEERS=['Ei olutta','Karhu','Koff','Lapin Kulta','Karjala','Olvi','Sandels','Pirkka','Pyynikin','Nokian Panimo','Plevna','Stallhagen','Tuju','Salama','Cool Head','Sori','Maku','Olaf','Fat Lizard','Hiisi','Muu suomalainen'];
+const BGS=[['aurora','Revontulet'],['sunset','Auringonlasku'],['neon','Neon'],['candy','Karkki'],['galaxy','Galaksi'],['forest','Metsä'],['fire','Tuli'],['ocean','Meri'],['rainbow','Sateenkaari'],['disco','Disco'],['retro','Retro'],['camo','Maasto'],['stripes','Raidat'],['checker','Ruutu'],['lava','Laavalamppu'],['ice','Jää'],['gold','Kulta'],['sauna','Saunalaudat']];
+const PDEF={m1:{title:'Saunakuningatar',slogan:'Tulen kun on kahvia ☕',food:'Lohikeitto',beer:'Lapin Kulta',drink:'Kahvi',role:'Kokki',sauna:90,color:'#b45309',fx:'sparkle',bg:'aurora'},
+m2:{title:'Grillimestari',slogan:'Hiillos ei petä 🔥',food:'Grillattu lohi',beer:'Karhu',drink:'Olut',role:'Grillaaja',sauna:100,color:'#be123c',fx:'glow',bg:'fire'},
+m3:{title:'Tunnelmanluoja',slogan:'Soittolista hoidossa 🎶',food:'Pasta',beer:'Ei olutta',drink:'Mehu',role:'DJ',sauna:80,color:'#7c3aed',fx:'stars',bg:'neon'},
+m4:{title:'Yöpöllö',slogan:'Vielä yksi tarina…',food:'Pizza',beer:'Koff',drink:'Kola',role:'Tarinankertoja',sauna:75,color:'#0369a1',fx:'none',bg:'galaxy'}};
+const PBG=[['🌱','Aloittelija','Osallistu ensimmäiseen tapahtumaan','events',1],['🏠','Isäntä','Järjestä tapahtuma','hosted',1],['🔥','Putki','Ole mukana kolmessa peräkkäisessä tapahtumassa','streak',3],['📸','Kuvaaja','Lisää kolme kuvaa palautteisiin tai ideoihin','photos',3],['💬','Kommentoija','Kirjoita kolme kommenttia','comments',3],['💡','Ideoija','Lisää idea ilmoitustaululle','ideas',1],['👑','Legenda','Ole mukana kymmenessä tapahtumassa','events',10]];
+const LV=[[0,'Mökkinoviisi'],[100,'Porukan vakiokasvo'],[250,'Mökkiveteraani'],[500,'Legendaarinen isäntä']];
+const pf=m=>({color:COL[[...m.id].reduce((a,c)=>a+c.charCodeAt(0),0)%COL.length],fx:'none',title:'',slogan:'',food:'',drink:'',role:'Kokki',sauna:85,beer:'Ei olutta',bg:'',...(PDEF[m.id]||{}),...m,...(m.color!==undefined&&m.bg===undefined?{bg:''}:{})});
+const pstats=id=>{const held=S.events.filter(isHeld).sort((a,b)=>((a.date||'')+(a.time||'')).localeCompare((b.date||'')+(b.time||''))),att=held.filter(e=>attendeesOf(e).includes(id));
+let streak=0;for(let i=held.length-1;i>=0;i--){if(attendeesOf(held[i]).includes(id))streak++;else break}
+const cm=e=>(e.comments||[]).filter(c=>c.memberId===id),ic=S.ideas||[];
+return{events:att.length,hosted:held.filter(e=>orgsOf(e).includes(id)).length,streak,
+photos:S.events.reduce((n,e)=>n+cm(e).reduce((a,c)=>a+(c.media||[]).length,0),0)+ic.filter(i=>i.memberId===id).reduce((a,i)=>a+(i.media||[]).length,0),
+comments:S.events.reduce((n,e)=>n+cm(e).length,0)+ic.reduce((n,i)=>n+(i.comments||[]).filter(c=>c.memberId===id).length,0),ideas:ic.filter(i=>i.memberId===id).length}};
+const profCard=id=>{const m=mem(id),p=pf(m),st=pstats(id),xp=st.events*10+st.hosted*25+st.photos*3+st.comments*2+st.ideas*5,i=LV.reduce((a,l,k)=>xp>=l[0]?k:a,0),nx=LV[i+1],pc=nx?(xp-LV[i][0])/(nx[0]-LV[i][0])*100:100,med=PBG.filter(b=>st[b[3]]>=b[4]);
+const E=(f,c,x)=>`<div class="${c}" role="button" tabindex="0" data-a="pe" data-f="${f}" data-id="${id}">${x}</div>`;
+return`<div class="p-card" style="--c:${p.color}"><div class="p-hd fx-${p.fx}${p.bg?' pbg-'+p.bg:''}" role="button" tabindex="0" data-a="pe" data-f="look" data-id="${id}" aria-label="Muokkaa ulkoasua">${E('avatar','p-av',p.avatar)}<div class="p-who">${E('name','p-nm',esc(p.name))}${E('title','p-tt',p.title?esc(p.title):'＋ Titteli')}</div>
+<div class="medals" role="button" tabindex="0" data-a="pbadges" data-id="${id}" aria-label="Näytä merkit">${med.length?med.map(b=>`<span class="medal" title="${esc(b[1])}">${b[0]}</span>`).join(''):'<span class="sm" style="color:#fff">Ei vielä merkkejä</span>'}</div></div>
+<div class="p-bd">${E('slogan','p-sl',p.slogan?'“'+esc(p.slogan)+'”':'<span class="sm">＋ Lisää tunnuslause</span>')}
+<div><b>Taso ${i+1}: ${LV[i][1]}</b><div class="p-bar"><i style="width:${pc}%"></i></div><span class="sm">${xp} XP${nx?' · seuraavaan tasoon '+(nx[0]-xp)+' XP':' · huipulla!'}</span></div>
+<div class="p-tiles"><div class="p-tile" title="Pidetyt tapahtumat, joissa olet ollut mukana"><b>${st.events}</b><span class="sm">mukana</span></div><div class="p-tile" title="Pidetyt tapahtumat, jotka olet järjestänyt"><b>${st.hosted}</b><span class="sm">isäntänä</span></div><div class="p-tile" title="Palautteisiin ja ideoihin lisäämäsi kuvat"><b>${st.photos}</b><span class="sm">kuvaa</span></div><div class="p-tile" title="Peräkkäiset pidetyt tapahtumat, joissa olet ollut mukana"><b>${st.streak}</b><span class="sm">putki</span></div></div>
+<div class="p-info">${E('food','','<span class="sm">🍲 Lempiruoka</span>'+(esc(p.food)||'–'))}${E('drink','','<span class="sm">🥤 Lempijuoma</span>'+(esc(p.drink)||'–'))}${E('sauna','','<span class="sm">🧖 Sauna</span>'+p.sauna+' °C')}${E('beer','','<span class="sm">🍺 Olut</span>'+esc(p.beer))}${E('role','','<span class="sm">🎭 Mökkirooli</span>'+esc(p.role))}</div></div></div>`};
 const seasonVis=(y,s,has)=>{if(has||S.filter==='all')return true;const m=new Date().getMonth()+1,w=s.id==='winter',sp=s.id==='spring',au=s.id==='autumn';
 return S.filter==='completed'?(y<CY||(y===CY&&(w||(sp&&m>=4)||(au&&m>=8)))):(y>CY||(y===CY&&(w||(sp&&m<=6)||(au&&m<=10))))};
 const statsFull=()=>{const ev=S.events;if(!ev.length)return'';const g=S.stat.g,so=g==='time'?'time':'count',grp={};
@@ -183,6 +274,18 @@ if(M.t==='delc')return wrapM('Poistetaanko palaute?','<p>Haluatko varmasti poist
 if(M.t==='cmt')return wrapM((M.c?'Muokkaa palautetta: ':'Palaute: ')+esc(M.e.title),`<form data-f="cmt" class="col"><div><label>Kirjoittaja</label><select name="who">${S.members.map(m=>`<option value="${m.id}" ${cm0()&&cm0().memberId===m.id?'selected':''}>${m.avatar} ${esc(m.name)}</option>`).join('')}</select></div><div><label>Arvosana</label><div class="stars">${[5,4,3,2,1].map(n=>`<input type="radio" name="rate" id="rt${n}" value="${n}" ${n===(cm0()?cm0().rating:5)?'checked':''}><label for="rt${n}" title="${n}">★</label>`).join('')}</div></div><div><label>Palaute</label><textarea name="text" rows="3" placeholder="Muistoja, kohokohtia, terveisiä…">${esc(cm0()?cm0().text:'')}</textarea></div>${imgField(cm0()||{},'Kuvat ja videot',true)}<button class="btn p">${M.c?'Tallenna muutokset':'Lähetä palaute'}</button></form>`);
 if(M.t==='imgs')return wrapM('Kuvat: '+esc(M.e.title),`<form data-f="imgs" class="col">${imgField(M.e)}<button class="btn p">Tallenna</button></form>`);
 if(M.t==='rules')return wrapM('Kuvien tallennus: päivitä Firestoren säännöt',`<p class="sm">Firebase estää kuvien tallennuksen, koska tietokannan säännöissä ei ole media-sääntöä${cloud.mediaErr?' ('+esc(cloud.mediaErr)+')':''}. Korjaus tehdään kerran:</p><ol style="margin:0;padding-left:20px"><li>Avaa Firebase-konsoli → Firestore Database → <b>Rules</b>.</li><li>Poista vanhat säännöt ja liitä alla olevat (paina Kopioi).</li><li>Paina <b>Publish</b> ja lataa tämä sivu uudelleen.</li></ol><pre class="card sm" style="white-space:pre-wrap;user-select:all">${esc(RULES)}</pre><button class="btn p" data-a="copyrules">Kopioi säännöt</button>`);
+if(M.t==='prof')return wrapM('Profiili',profCard(M.id));
+if(M.t==='pbadges'){const st=pstats(M.id);return wrapM('🏅 Merkit: '+esc(mem(M.id).name),`<div class="col">${PBG.map(([e,n,how,k,need])=>{const ok=st[k]>=need;return`<div class="card row" style="gap:14px;flex-wrap:nowrap;${ok?'background:var(--acs)':''}"><span class="medal${ok?'':' lock'}" style="margin-bottom:10px">${ok?e:'🔒'}</span><div><b>${n}</b><div class="sm">${how}</div><div class="sm">${ok?'✅ Ansaittu':'Edistyminen: '+Math.min(st[k],need)+'/'+need}</div></div></div>`}).join('')}</div><button class="btn" data-a="backprof">← Takaisin profiiliin</button>`)}
+if(M.t==='pe'){const p=pf(mem(M.id)),f=M.f,inp=(n,v,ph)=>`<div><label>${ph}</label><input name="val" maxlength="40" value="${esc(v)}"></div>`;
+const F={avatar:['Hahmo',`<div><label>Valitse hahmo</label>${emPick('avatar',AVS,p.avatar)}</div><div><label>Tai oma emoji</label><input name="custom" maxlength="6" placeholder="🙂"></div>`],
+name:['Nimi',`<div><label>Nimi</label><input name="name" required maxlength="24" value="${esc(p.name)}"></div>`],
+title:['Titteli',inp('t',p.title,'Titteli')+`<div class="row">${TT.map(t=>`<button type="button" class="pill" data-a="pchip" data-v="${esc(t)}">${t}</button>`).join('')}</div>`],
+slogan:['Tunnuslause',inp('s',p.slogan,'Tunnuslause')],food:['Lempiruoka',inp('f',p.food,'Lempiruoka')],drink:['Lempijuoma',inp('d',p.drink,'Lempijuoma')],
+role:['Mökkirooli',`<div><label>Mökkirooli</label><select name="val">${ROLES.map(r=>`<option ${r===p.role?'selected':''}>${r}</option>`).join('')}</select></div>`],
+beer:['Olutmerkki',`<div><label>🍺 Olutmerkki: <b id="p-bv">${esc(p.beer)}</b></label><input type="range" name="bi" min="0" max="${BEERS.length-1}" step="1" value="${Math.max(0,BEERS.indexOf(p.beer))}" aria-label="Olutmerkki"></div><div class="sm">Suomalaiset merkit – valitse liukusäätimellä tai napauttamalla:</div><div class="row">${BEERS.map((b,i)=>`<button type="button" class="pill" data-a="pbeer" data-i="${i}" aria-pressed="${b===p.beer}">${esc(b)}</button>`).join('')}</div><input type="hidden" name="val" value="${esc(p.beer)}">`],
+sauna:['Saunalämpötila',`<div><label>Saunalämpötila: <span id="sv">${p.sauna}</span> °C</label><input type="range" name="sauna" min="60" max="110" step="5" value="${p.sauna}"></div>`],
+look:['Ulkoasu',`<div><label>Taustat</label><div class="row">${BGS.map(b=>`<label class="bgp"><input type="radio" name="bg" value="${b[0]}" ${p.bg===b[0]?'checked':''}><span class="pbgt pbg-${b[0]}"></span><small>${b[1]}</small></label>`).join('')}</div></div><div><label>Perusvärit</label><div class="row">${COL.map(c=>`<label class="sw2"><input type="radio" name="bg" value="c:${c}" ${!p.bg&&c===p.color?'checked':''}><span style="background:${c}"></span></label>`).join('')}</div></div><div><label>Tehoste</label><div class="row">${FX.map(([k,l])=>`<label class="fxp"><input type="radio" name="fx" value="${k}" ${k===p.fx?'checked':''}><span>${l}</span></label>`).join('')}</div></div>`]};
+return wrapM(F[f][0],`<form data-f="pe" class="col"><input type="hidden" name="f" value="${f}"><input type="hidden" name="id" value="${M.id}">${F[f][1]}<div class="row"><button class="btn p">Tallenna</button><button type="button" class="btn" data-a="backprof">Peruuta</button></div></form>`)}
 if(M.t==='newidea')return wrapM('💡 Lisää idea',`<form data-f="idea" class="col"><div><label>Kirjoittaja</label><select name="who">${S.members.map(m=>`<option value="${m.id}">${m.avatar} ${esc(m.name)}</option>`).join('')}</select></div><div><label>Idea</label><textarea name="text" rows="4" placeholder="Esim. mökkiviikonloppu, saunailta, risteily…"></textarea></div><div><label>Kuvat</label><input type="file" name="files" accept="image/*" multiple><div class="sm">${cloud.ready?'Kuvat pienennetään automaattisesti.':'Testitila: kuvat tallentuvat vain tähän selaimeen.'}</div></div><button class="btn p">Ripusta ilmoitustaululle</button></form>`);
 if(M.t==='idea'){const i=(S.ideas||[]).find(x=>x.id===M.id);if(!i)return wrapM('💡 Idea','<p>Ideaa ei löydy. Se on voitu poistaa.</p><button class="btn" data-a="close">Sulje</button>');
 const w=mem(i.memberId),c=i.comments||[];return wrapM('💡 Idea',`<div>${av(w,30)} <b>${esc(w.name)}</b> <span class="sm">${fd(i.date)}</span></div>${i.text?`<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(i.text)}</p>`:''}${mRow(i.media)}
@@ -215,7 +318,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-a]');if(
 if(a==='closeov'){if(ev.target!==t)return;M=null}else if(a==='close')M=null;
 else if(a==='settings')M={t:'settings'};else if(a==='members')M={t:'members'};
 else if(a==='sg')S.stat.g=id;else if(a==='ss')S.stat.s=id;else if(a==='filter')S.filter=id;else if(a==='toggle')S.collapsed[id]=!S.collapsed[id];
-else if(a==='editmem')M={t:'mem',id};
+else if(a==='editmem')M={t:'prof',id};else if(a==='pe')M={t:'pe',id,f:t.dataset.f};else if(a==='pbadges')M={t:'pbadges',id};else if(a==='backprof')M={t:'prof',id:M.id};else if(a==='pbeer'){syncBeer(+t.dataset.i);return}else if(a==='pchip'){t.closest('form').querySelector('[name=val]').value=t.dataset.v;return}
 else if(a==='newev')M={t:'ev',y:+t.dataset.y||CY,s:t.dataset.s};else if(a==='editev')M={t:'ev',e:evn};
 else if(a==='editc')M={t:'cmt',e:evn,c:t.dataset.c};else if(a==='rules')M={t:'rules'};else if(a==='copyrules'){try{navigator.clipboard.writeText(RULES);toast('Säännöt kopioitu')}catch(e){toast('Kopioi teksti käsin')}return}else if(a==='idea')M={t:'idea',id};else if(a==='newidea')M={t:'newidea'};else if(a==='board')S.boardClosed=!S.boardClosed;else if(a==='statsbar')S.statsClosed=!S.statsClosed;else if(a==='backidea')M={t:'idea',id:M.id};
 else if(a==='delidea')M={t:'delidea',id};else if(a==='delicmt')M={t:'delicmt',id,c:t.dataset.c};else if(a==='ideaall')S.ideaAll=!S.ideaAll;
@@ -253,12 +356,17 @@ const sync=f=>{const p=f.poll.checked,c=!!(f.confirm&&f.confirm.checked),sh=(i,v
 document.addEventListener('change',e=>{const f=e.target.closest('form[data-f=ev]');if(!f)return;sync(f);const dv=f.poll.checked?(f.querySelector('[name=od]')?.value||f.date.value):f.date.value;if(!dv)return;const s=seasonOf(dv),y=+dv.slice(0,4),c=S.unav.filter(u=>+u.year===y&&u.season===s.id);
 if(e.target===f.endDate||e.target===f.endTime)f.dataset.et=1;if(f.dataset.new&&!f.dataset.et&&(e.target===f.date||e.target===f.time)&&f.date.value){f.endDate.value=addDays(f.date.value,1);f.endTime.value='12:00'}else if(e.target===f.date&&f.endDate.value<f.date.value)f.endDate.value=f.date.value;
 sync(f);const pastHint=!f.poll.checked&&f.endDate.value&&new Date(f.endDate.value+'T'+(f.endTime.value||'23:59'))<new Date()?' · ⏮️ Menneenä: tallentuu pidettynä (harmaa). Valitse osallistujat alta.':'';$('#hint').innerHTML=`Kausi: <b>${s.n} ${y}</b>${pastHint}${c.length?` · ⚠️ Esteet: ${c.map(x=>esc(mem(x.memberId).name)+' ('+esc(x.reason)+')').join(', ')}`:''}`});
+document.addEventListener('input',e=>{if(e.target.name==='sauna'){const x=$('#sv');if(x)x.textContent=e.target.value}});
+const syncBeer=i=>{const f=document.querySelector('form[data-f=pe]');if(!f)return;f.querySelector('[name=bi]').value=i;f.querySelector('[name=val]').value=BEERS[i];$('#p-bv').textContent=BEERS[i];f.querySelectorAll('[data-a=pbeer]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)))};
+document.addEventListener('input',e=>{if(e.target.name==='bi')syncBeer(+e.target.value)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role=button][data-a]')){e.preventDefault();e.target.click()}});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,k=f.dataset.f,d=Object.fromEntries(new FormData(f));
 if(k==='idea'){addIdea(f,d);return}
 if(k==='icmt'){addIdeaCmt(f,d);return}
 if(k==='imgs'){saveImgs(f);return}
 if(k==='cmt'){addCmt(f,d);return}
 if(k==='settings'){S.group={name:d.name,subtitle:d.subtitle,icon:(d.custom||'').trim()||d.icon||S.group.icon};M=null;toast('Asetukset päivitetty')}
+else if(k==='pe'){const m=mem(d.id),f=d.f;if(f==='avatar')m.avatar=(d.custom||'').trim()||d.avatar||m.avatar;else if(f==='name')m.name=(d.name||'').trim()||m.name;else if(f==='look'){const v=d.bg||'';if(v.startsWith('c:')){m.color=v.slice(2);m.bg=''}else m.bg=v;m.fx=d.fx}else if(f==='sauna')m.sauna=+d.sauna;else m[f]=(d.val||'').trim();M={t:'prof',id:d.id};toast('Profiili päivitetty')}
 else if(k==='mem'){Object.assign(mem(M.id),{name:d.name.trim(),avatar:(d.custom||'').trim()||d.avatar||mem(M.id).avatar});M=null;toast('Profiili päivitetty')}
 else if(k==='addmem'){S.members.push({id:'m-'+Date.now(),name:d.name.trim(),avatar:d.avatar,custom:true});toast('Jäsen lisätty')}
 else if(k==='unav'){S.unav.push({id:'u-'+Date.now(),memberId:d.m,year:+d.y,season:d.s,reason:d.r.trim()||'Kiire / muu meno'});toast('Este tallennettu')}

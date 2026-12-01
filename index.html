@@ -35,6 +35,7 @@ input[type=radio],input[type=checkbox]{width:auto}
 .logo{width:32px;height:32px;flex:none;font-size:26px;line-height:1;border:0;background:none;padding:0;cursor:pointer}
 .ev.done{background:var(--gr)}
 .yr.past{background:var(--pyr)}
+.sr.pc{grid-template-columns:minmax(64px,30%) 1fr 88px}.sr.pc .sn{text-align:right;white-space:nowrap}
 .bar2{display:flex;flex-wrap:nowrap;align-items:center;gap:8px}.bbtn{display:flex;gap:8px;flex:none;margin-left:auto}
 .bx{width:142px;padding-left:6px;padding-right:6px;text-align:center;white-space:nowrap}.sx{display:block;width:92px;padding-left:6px;padding-right:6px;text-align:center;white-space:nowrap}
 .mb{display:none}
@@ -259,15 +260,16 @@ return S.filter==='completed'?(y<CY||(y===CY&&(w||(sp&&m>=4)||(au&&m>=8)))):(y>C
 const statsFull=()=>{const ev=S.events.filter(isHeld);if(!ev.length)return'';const g=S.stat.g,so=g==='time'?'time':'count',grp={};
 const yr=e=>String(e.date||'').slice(0,4)||String(e.year||'–');
 ev.forEach(e=>{const h=isHeld(e);(g==='time'?[yr(e)]:g==='place'?[e.locationName||'–']:g==='host'?orgsOf(e).map(i=>mem(i).name):attendeesOf(e).map(i=>mem(i).name)).forEach(k=>{const r=grp[k]=grp[k]||{k,n:0,h:0,u:0,first:e.date||'',se:{}};r.n++;h?r.h++:r.u++;if((e.date||'')<r.first)r.first=e.date||'';const t=r.se[e.seasonId]=r.se[e.seasonId]||{h:0,u:0};h?t.h++:t.u++})});
-const rows=Object.values(grp).sort(so==='count'?(a,b)=>b.n-a.n||a.k.localeCompare(b.k,'fi'):so==='name'?(a,b)=>a.k.localeCompare(b.k,'fi',{numeric:true}):(a,b)=>(b.first||'').localeCompare(a.first||'')),mx=Math.max(1,...rows.map(r=>r.n));
+const rows=Object.values(grp).sort(so==='count'?(a,b)=>b.n-a.n||a.k.localeCompare(b.k,'fi'):so==='name'?(a,b)=>a.k.localeCompare(b.k,'fi',{numeric:true}):(a,b)=>(b.first||'').localeCompare(a.first||'')),mx=g==='att'?Math.max(1,ev.length):Math.max(1,...rows.map(r=>r.n));
 const held=ev.filter(isHeld).length,up=ev.length-held,places=new Set(ev.map(e=>e.locationName)).size,hosts=new Set(ev.flatMap(orgsOf)).size;
 const col=id=>(SE.find(x=>x.id===id)||{c:'#78716c'}).c,seg=(w,c,u)=>w?`<i style="width:${w/mx*100}%;background:${u?`repeating-linear-gradient(135deg,${c} 0 4px,transparent 4px 8px)`:c}"></i>`:'';
 const bar=r=>g==='time'?Object.keys(r.se).map(id=>seg(r.se[id].h,col(id),0)+seg(r.se[id].u,col(id),1)).join(''):seg(r.h,'#d97706',0)+seg(r.u,'#d97706',1);
 const sw=(id,cur,act,l)=>`<button class="pill ${id===cur?'ok':''}" style="cursor:pointer" data-a="${act}" data-id="${id}">${l}</button>`;
+const avg=ev.length&&S.members.length?Math.min(100,Math.round(ev.reduce((a,e)=>a+attendeesOf(e).length,0)/ev.length/S.members.length*100)):0,note=`<div class="sm">Prosentti = osuus kaikista ${ev.length} pidetystä tapahtumasta, joissa jäsen on ollut mukana. Keskimääräinen osallistumisaste: ${avg} %.</div>`;
 return`<div class="card col"><div class="row bar2"><b>📊 Tilastot</b><span class="sm" style="flex:1 1 100px;min-width:0">${ev.length} pidettyä tapahtumaa (tänä vuonna ${ev.filter(e=>yr(e)===String(CY)).length}) · ${places} paikkaa · ${hosts} pitäjää</span><button class="btn sx" data-a="statsbar" aria-label="Sulje tilastot">▴ Sulje</button></div>
 <div class="row sc"><span class="sm">Ryhmittele:</span>${sw('time',g,'sg','Aika')}${sw('place',g,'sg','Paikat')}${sw('host',g,'sg','Pitäjät')}${sw('att',g,'sg','Osallistujat')}</div>
-${rows.length?'':'<div class="sm">Ei tietoja tässä ryhmittelyssä.</div>'}<div class="col" style="gap:8px">${rows.map(r=>`<div class="sr"><span class="sl">${esc(r.k)}</span><div class="bt">${bar(r)}</div><span class="sn" title="${r.n} pidettyä"><b>${r.n}</b></span></div>`).join('')}</div>
-${g==='time'?`<div class="row sm">${SE.map(x=>`<span><i class="dot" style="background:${x.c}"></i> ${x.n}</span>`).join('')}</div>`:''}
+${rows.length?'':'<div class="sm">Ei tietoja tässä ryhmittelyssä.</div>'}<div class="col" style="gap:8px">${rows.map(r=>`<div class="sr${g==='att'?' pc':''}"><span class="sl">${esc(r.k)}</span><div class="bt">${bar(r)}</div><span class="sn" title="${g==='att'?r.n+' / '+ev.length+' pidetystä tapahtumasta':r.n+' pidettyä'}"><b>${r.n}</b>${g==='att'?`<span class="sm"> · ${Math.round(r.n/Math.max(1,ev.length)*100)} %</span>`:''}</span></div>`).join('')}</div>
+${g==='att'?note:''}${g==='time'?`<div class="row sm">${SE.map(x=>`<span><i class="dot" style="background:${x.c}"></i> ${x.n}</span>`).join('')}</div>`:''}
 <details><summary class="sm" style="cursor:pointer;padding:6px 0">Laskettavat tapahtumat (${ev.length})</summary><div class="col sm" style="gap:6px">${[...ev].sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(e=>`<div>✓ ${fd(e.date)} · <b>${esc(e.title)}</b> · ${esc(e.locationName||'–')} · järj.: ${esc(orgsOf(e).map(i=>mem(i).name).join(', '))} · mukana: ${esc(attendeesOf(e).map(i=>mem(i).name).join(', ')||'–')}</div>`).join('')}</div></details></div>`};
 const statsHTML=()=>{const hc=S.events.filter(isHeld).length;if(!hc)return'';if(!S.statsClosed)return statsFull();return`<div class="card"><div class="row bar2" data-a="statsbar" style="cursor:pointer"><b style="flex:1 1 100px;min-width:0">📊 Tilastot <span class="sm">(${hc} pidettyä)</span></b><button class="btn sx" data-a="statsbar" aria-label="Avaa tilastot">▾ Avaa</button></div></div>`};
 function evHTML(e){const o=mem(e.organizerId),done=e.status==='completed',poll=!!(e.poll&&!e.poll.confirmed);

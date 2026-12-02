@@ -35,6 +35,7 @@ input[type=radio],input[type=checkbox]{width:auto}
 .logo{width:32px;height:32px;flex:none;font-size:26px;line-height:1;border:0;background:none;padding:0;cursor:pointer}
 .ev.done{background:var(--gr)}
 .yr.past{background:var(--pyr)}
+.p-lad{display:flex;justify-content:space-between;align-items:center;margin:2px 0 6px;font-size:17px;line-height:1.2}.p-lad span{filter:grayscale(1);opacity:.5}.p-lad span.done{filter:none;opacity:.9}.p-lad span.on{filter:none;opacity:1;transform:scale(1.4)}
 .sr.pc{grid-template-columns:minmax(64px,30%) 1fr 88px}.sr.pc .sn{text-align:right;white-space:nowrap}
 .bar2{display:flex;flex-wrap:nowrap;align-items:center;gap:8px}.bbtn{display:flex;gap:8px;flex:none;margin-left:auto}
 .bx{width:142px;padding-left:6px;padding-right:6px;text-align:center;white-space:nowrap}.sx{display:block;width:92px;padding-left:6px;padding-right:6px;text-align:center;white-space:nowrap}
@@ -237,7 +238,7 @@ jani:{title:'Tunnelmanluoja',slogan:'Soittolista hoidossa 🎶',beer:'Ei olutta'
 mikko:{title:'Yöpöllö',slogan:'Vielä yksi tarina…',beer:'Koff',sauna:75,color:'#0369a1',fx:'none',bg:'galaxy'},
 tommi:{title:'Aamuvirkku',slogan:'Kukkuu jo kuudelta ☀️',beer:'Karjala',sauna:85,color:'#047857',fx:'none',bg:'havu'}};
 const PBG=[['🌱','Aloittelija','Osallistu ensimmäiseen tapahtumaan','events',1],['🏠','Isäntä','Järjestä tapahtuma','hosted',1],['🔥','Putki','Ole mukana kolmessa peräkkäisessä tapahtumassa','streak',3],['📸','Kuvaaja','Lisää kolme kuvaa palautteisiin tai ideoihin','photos',3],['💬','Kommentoija','Kirjoita kolme kommenttia','comments',3],['💡','Ideoija','Lisää idea ilmoitustaululle','ideas',1],['👑','Legenda','Ole mukana kymmenessä tapahtumassa','events',10]];
-const LV=[[0,'Mökkinoviisi'],[100,'Porukan vakiokasvo'],[250,'Mökkiveteraani'],[500,'Legendaarinen isäntä']];
+const LV=[[0,'Tulokas','👶'],[30,'Vakiokasvo','🍺'],[80,'Mökkiveteraani','🏕️'],[150,'Juhlakonkari','🎉'],[250,'Saunakomentaja','🔥'],[400,'Mökkisoturi','⚔️'],[600,'LEGENDA','👑']];
 const okYt=u=>{try{const x=new URL((u||'').trim());return x.protocol==='https:'&&/^(www\.|m\.|music\.)?(youtube\.com|youtu\.be)$/.test(x.hostname)?x.href:''}catch(e){return''}};
 const pf=m=>({color:COL[[...m.id].reduce((a,c)=>a+c.charCodeAt(0),0)%COL.length],fx:'none',title:'',slogan:'',song:'',songUrl:'',sauna:85,beer:'Ei olutta',bg:'',...(PDEF[(m.name||'').toLowerCase()]||PDEF[m.id]||{}),...m,...(m.color!==undefined&&m.bg===undefined?{bg:''}:{})});
 const pstats=id=>{const held=S.events.filter(isHeld).sort((a,b)=>((a.date||'')+(a.time||'')).localeCompare((b.date||'')+(b.time||''))),att=held.filter(e=>attendeesOf(e).includes(id));
@@ -246,13 +247,13 @@ const cm=e=>(e.comments||[]).filter(c=>c.memberId===id),ic=S.ideas||[];
 return{events:att.length,hosted:held.filter(e=>orgsOf(e).includes(id)).length,streak,
 photos:S.events.reduce((n,e)=>n+cm(e).reduce((a,c)=>a+(c.media||[]).length,0),0)+ic.filter(i=>i.memberId===id).reduce((a,i)=>a+(i.media||[]).length,0),
 comments:S.events.reduce((n,e)=>n+cm(e).length,0)+ic.reduce((n,i)=>n+(i.comments||[]).filter(c=>c.memberId===id).length,0),ideas:ic.filter(i=>i.memberId===id).length}};
-const profCard=id=>{const m=mem(id),p=pf(m),st=pstats(id),xp=st.events*10+st.hosted*25+st.photos*3+st.comments*2+st.ideas*5,i=LV.reduce((a,l,k)=>xp>=l[0]?k:a,0),nx=LV[i+1],pc=nx?(xp-LV[i][0])/(nx[0]-LV[i][0])*100:100,med=PBG.filter(b=>st[b[3]]>=b[4]);
+const profCard=id=>{const m=mem(id),p=pf(m),st=pstats(id),xp=st.events*10+st.hosted*25+st.photos*3+st.comments*2+st.ideas*5,held=S.events.filter(isHeld).length,full=held>0&&st.events>=held,i=full?LV.length-1:LV.reduce((a,l,k)=>xp>=l[0]?k:a,0),nx=LV[i+1],pc=nx?(xp-LV[i][0])/(nx[0]-LV[i][0])*100:100,med=PBG.filter(b=>st[b[3]]>=b[4]);
 const own=isMe(id),E=(f,c,x)=>own?`<div class="${c}" role="button" tabindex="0" data-a="pe" data-f="${f}" data-id="${id}">${x}</div>`:`<div class="${c}">${x}</div>`;
 const yt=p.songUrl?`<a class="p-yt" data-a="link" href="${esc(p.songUrl)}" target="_blank" rel="noopener noreferrer">▶ YouTube</a>`:'';
 return`<div class="p-card${own?'':' ro'}" style="--c:${p.color}"><div class="p-hd fx-${p.fx}${p.bg?' pbg-'+p.bg:''}"${own?` role="button" tabindex="0" data-a="pe" data-f="look" data-id="${id}" aria-label="Muokkaa ulkoasua"`:''}>${E('avatar','p-av',p.avatar)}<div class="p-who">${E('name','p-nm',esc(p.name))}${E('title','p-tt',p.title?esc(p.title):'＋ Titteli')}</div>
 <div class="medals" role="button" tabindex="0" data-a="pbadges" data-id="${id}" aria-label="Näytä merkit">${med.length?med.map(b=>`<span class="medal" title="${esc(b[1])}">${b[0]}</span>`).join(''):'<span class="sm" style="color:#fff">Ei vielä merkkejä</span>'}</div></div>
 <div class="p-bd">${E('slogan','p-sl',p.slogan?'“'+esc(p.slogan)+'”':'<span class="sm">＋ Lisää tunnuslause</span>')}
-<div><b>Taso ${i+1}: ${LV[i][1]}</b><div class="p-bar"><i style="width:${pc}%"></i></div><span class="sm">${xp} XP${nx?' · seuraavaan tasoon '+(nx[0]-xp)+' XP':' · huipulla!'}</span></div>
+<div title="Taso nousee osallistumisesta, järjestämisestä, kuvista, kommenteista ja ideoista. Jos olet ollut mukana kaikissa pidetyissä tapahtumissa (100 %), olet LEGENDA."><b>${LV[i][2]} Taso ${i+1}/${LV.length}: ${LV[i][1]}</b><div class="p-bar"><i style="width:${pc}%"></i></div><div class="p-lad">${LV.map((l,k)=>`<span class="${k===i?'on':k<i?'done':''}" title="${k+1}. ${l[1]}">${l[2]}</span>`).join('')}</div><span class="sm">${full?'💯 100 % osallistumisaste – olet LEGENDA':nx?Math.round(pc)+' % matkalla tasolle '+nx[2]+' '+nx[1]:'Korkein taso saavutettu'}</span></div>
 <div class="p-tiles"><div class="p-tile" title="Pidetyt tapahtumat, joissa olet ollut mukana"><b>${st.events}</b><span class="sm">mukana</span></div><div class="p-tile" title="Pidetyt tapahtumat, jotka olet järjestänyt"><b>${st.hosted}</b><span class="sm">isäntänä</span></div><div class="p-tile" title="Palautteisiin ja ideoihin lisäämäsi kuvat"><b>${st.photos}</b><span class="sm">kuvaa</span></div><div class="p-tile" title="Peräkkäiset pidetyt tapahtumat, joissa olet ollut mukana"><b>${st.streak}</b><span class="sm">putki</span></div></div>
 <div class="p-info">${E('sauna','','<span class="sm">🧖 Sauna</span>'+p.sauna+' °C')}${E('beer','','<span class="sm">🍺 Olut</span>'+esc(p.beer))}${E('song','','<span class="sm">🎵 Teemakappale</span>'+(esc(p.song)||(p.songUrl?'Kuuntele':'＋ Lisää'))+yt)}</div></div></div>`};
 const seasonVis=(y,s,has)=>{if(has)return true;if(S.filter!=='upcoming')return false;const m=new Date().getMonth()+1,w=s.id==='winter',sp=s.id==='spring',au=s.id==='autumn';

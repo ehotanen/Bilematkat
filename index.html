@@ -35,6 +35,21 @@ input[type=radio],input[type=checkbox]{width:auto}
 .logo{width:32px;height:32px;flex:none;font-size:26px;line-height:1;border:0;background:none;padding:0;cursor:pointer}
 .ev.done{background:var(--gr)}
 .yr.past{background:var(--pyr)}
+.tc{padding:18px 22px;border-radius:22px}
+.tc-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding-bottom:14px;border-bottom:1px solid var(--bd)}
+.tc-hd h2{font-size:clamp(19px,4.4vw,26px);font-weight:800;margin:0;line-height:1.15}
+.tc-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tc-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px 30px;align-items:start;padding-top:18px}
+.tc-left{display:flex;flex-direction:column;gap:24px;min-width:0}
+.tc-mem{display:flex;flex-wrap:wrap;gap:8px 6px}
+.tc-m{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:60px;padding:4px 6px;border:0;border-radius:12px;background:none;color:var(--tx);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.tc-m:hover,.tc-m:focus-visible{background:var(--bg)}.tc-m .av{margin:0}
+.tc-next{border-left:4px solid #f59e0b;padding:2px 0 2px 14px}.tc-next .l{color:var(--mut);font-size:15px}.tc-next b{font-size:18px}.tc-next i{font-size:16px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px;min-width:0}
+.mfig{margin:0;min-width:0}.mfig .mimg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--bg);cursor:zoom-in}
+.mfig figcaption{margin-top:7px}.mfig b{display:block;font-size:clamp(11px,1.7vw,15px);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mfig span{display:block;font-size:clamp(11px,1.6vw,14px);line-height:1.3}
+@media(max-width:720px){.tc-body{grid-template-columns:minmax(0,1fr)}.tc-left{gap:16px}}
+@media(max-width:480px){.tc{padding:14px}.mgrid{gap:8px 8px}.tc-m{min-width:54px;font-size:12px}}
 .mem{display:flex;gap:6px;flex:1 1 260px;min-width:0;align-items:center;justify-content:flex-end}.mlab{flex:none;font-weight:700}
 .mpic{position:relative;flex:0 1 112px;width:112px;min-width:52px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--bg);border:1px solid var(--bd)}
 .mimg{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}.mimg.er{background:var(--bads)}
@@ -301,7 +316,7 @@ const memAll=()=>{const out=[];S.events.forEach(e=>{if(!(isHeld(e)||(e.date||'')
 const memPick=()=>{const all=memAll(),byId=new Map(all.map(x=>[x.m.id,x]));let sel=MEMSEL.filter(id=>byId.has(id));
 if(sel.length<3&&all.length>sel.length){const rest=all.filter(x=>!sel.includes(x.m.id));for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}sel=sel.concat(rest.slice(0,3-sel.length).map(x=>x.m.id))}
 MEMSEL=sel;return sel.map(id=>byId.get(id))};
-const memHTML=()=>{const L=memPick();return`<div class="mem"><span class="sm mlab">Muistoja:</span>${L.length?L.map(({m,e})=>`<div class="mpic"><img class="mimg" data-a="zoom" data-cap="${esc(e.title)} · ${fd(e.date)}" ${m.u?`src="${m.u}"`:`data-mid="${m.id}" data-n="${m.n}"`} alt="${esc(e.title)}"><div class="mcap"><b>${esc(e.title)}</b><span>${fd(e.date)}</span></div></div>`).join(''):'<div class="sm mnone">Ei vielä kuvia. Lisää kuvia tapahtumien palautteisiin 📸</div>'}</div>`};
+const memHTML=()=>{const L=memPick();return`<div class="mgrid" role="group" aria-label="Muistoja">${L.length?L.map(({m,e})=>`<figure class="mfig"><img class="mimg" data-a="zoom" data-cap="${esc(e.title)} · ${fd(e.date)}" ${m.u?`src="${m.u}"`:`data-mid="${m.id}" data-n="${m.n}"`} alt="${esc(e.title)}"><figcaption><b>${esc(e.title)}</b><span>${fd(e.date)}</span></figcaption></figure>`).join(''):'<div class="sm mnone" style="grid-column:1/-1">Ei vielä kuvia. Lisää kuvia tapahtumien palautteisiin 📸</div>'}</div>`};
 const seasonVis=(y,s,has)=>!!has;
 const statsFull=()=>{const ev=S.events.filter(isHeld);if(!ev.length)return'';const g=S.stat.g,so=g==='time'?'time':'count',grp={};
 const yr=e=>String(e.date||'').slice(0,4)||String(e.year||'–');
@@ -330,8 +345,8 @@ const fe=S.events.filter(e=>S.filter==='all'?+e.year<=CY:(S.filter==='completed'
 const years=[...new Set(fe.map(e=>+e.year))].sort((a,b)=>b-a);
 return`<div class="top"><div class="wrap row sp"><div class="row"><button class="logo" data-a="settings" title="Asetukset">${esc(g.icon)}</button><div><h2 style="font-size:15px;line-height:1.2">${esc(g.name)} <i style="font-weight:400;font-size:12px;color:var(--mut);white-space:nowrap">est. 2021</i></h2><div class="sm subt">${esc(g.subtitle)}</div></div></div>
 <div class="row">${statusPill()}<button class="btn" data-a="members">👥<span class="lb"> Jäsenet</span> (${S.members.length})</button><button class="btn" data-a="logout" aria-label="Kirjaudu ulos" title="Kirjautunut: ${esc(UN[USER]||'')}">🚪<span class="lb"> Kirjaudu ulos</span></button></div></div></div>
-<div class="wrap col">${cloud.ready&&cloud.mediaOk===false?'<div class="warn" data-a="rules" style="cursor:pointer;border-radius:12px;padding:10px 12px;font-size:13px">⚠️ Kuvien tallennus ei ole käytössä: Firestoren säännöt puuttuvat. Napauta, niin näet korjausohjeen.</div>':''}<div class="card col"><div class="row sp">${next?`<div class="row card" style="background:var(--acs)">${av(next,54)}<div><div class="sm"><b>SEURAAVA JÄRJESTÄMISVUORO</b></div><b>${esc(next.name)}</b>${pf(next).title?`<div class="sm"><i>${esc(pf(next).title)}</i></div>`:''}</div></div>`:''}${memHTML()}</div>
-<div class="row" style="gap:8px">${S.members.map(m=>`<button class="pill" style="cursor:pointer" data-a="editmem" data-id="${m.id}">${av(m,30)} ${esc(m.name)} · ${q.find(x=>x.id===m.id).tot}</button>`).join('')}</div><div class="row" style="justify-content:flex-end;gap:8px;align-items:center"><button class="btn p" data-a="newev">＋ Uusi tapahtuma</button><select id="filtersel" aria-label="Näytä tapahtumat" style="width:auto;min-height:42px;font-weight:600">${[['all','Kaikki'],['upcoming','Tulevat'],['completed','Pidetyt']].map(([id,l])=>`<option value="${id}"${S.filter===id?' selected':''}>${l}</option>`).join('')}</select></div></div>
+<div class="wrap col">${cloud.ready&&cloud.mediaOk===false?'<div class="warn" data-a="rules" style="cursor:pointer;border-radius:12px;padding:10px 12px;font-size:13px">⚠️ Kuvien tallennus ei ole käytössä: Firestoren säännöt puuttuvat. Napauta, niin näet korjausohjeen.</div>':''}<div class="card tc"><div class="tc-hd"><h2>Porukan tapahtumat</h2><div class="tc-ctl"><button class="btn p" data-a="newev">＋ Uusi tapahtuma</button><select id="filtersel" aria-label="Näytä tapahtumat" style="width:auto;min-height:42px;font-weight:600">${[['all','Kaikki'],['upcoming','Tulevat'],['completed','Pidetyt']].map(([id,l])=>`<option value="${id}"${S.filter===id?' selected':''}>${l}</option>`).join('')}</select></div></div>
+<div class="tc-body"><div class="tc-left"><div class="tc-mem">${S.members.map(m=>`<button class="tc-m" data-a="editmem" data-id="${m.id}">${av(m,48)}<span>${esc(m.name)} · ${q.find(x=>x.id===m.id).tot}</span></button>`).join('')}</div>${next?`<div class="tc-next"><div class="l">Seuraava järjestämisvuoro</div><div><b>${esc(next.name)}</b>${pf(next).title?` · <i>${esc(pf(next).title)}</i>`:''}</div></div>`:''}</div>${memHTML()}</div></div>
 ${boardHTML()}${statsHTML()}${years.length?years.map(y=>{const n=fe.filter(e=>+e.year===y).length,col=S.collapsed[y];
 return`<div><div class="yr${y<CY?' past':''}" data-a="toggle" data-id="${y}"><h2>${y} ${col?'▾':'▴'}</h2><span class="pill" style="color:var(--tx)">${n} tapahtumaa</span></div>${col?'':`<div class="yrb">${[...SE].reverse().map(s=>{
 const se=fe.filter(e=>+e.year===y&&e.seasonId===s.id).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));if(!seasonVis(y,s,se.length))return'';

@@ -61,12 +61,12 @@ label:has(input[name=rmimg]:checked) .mi{outline:3px solid #dc2626;outline-offse
 .p-card .p-who{flex:0 1 auto}.p-card .p-nm,.p-card .p-tt{width:fit-content;max-width:100%}
 .p-card .medals{pointer-events:none}.p-card .medal{pointer-events:auto}
 .p-bgbtn{position:absolute;top:8px;right:8px;z-index:3;width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(0,0,0,.5);color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0}
-.note.s1{min-height:96px}.note.s1 p{font-size:18px;line-height:1.3;font-weight:600}
-.note.s2 p{font-size:15px}
-.note.s3,.note.s4{grid-column:span 2}.note.s3 p{font-size:14px}
-.note.s4 p{font-size:13px;-webkit-line-clamp:26}
+.note.s1{min-height:90px}.note.s1 p{font-size:15px;line-height:1.3;font-weight:600}
+.note.s2 p{font-size:13px}
+.note.s3,.note.s4{grid-column:span 2}.note.s3 p{font-size:12.5px}
+.note.s4 p{font-size:12px;-webkit-line-clamp:26}
 @media(max-width:330px){.note.s3,.note.s4{grid-column:auto}}
-.emo{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.emb{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;min-width:38px;min-height:38px;padding:0;font-size:19px;line-height:1;cursor:pointer}
+.emo{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;max-height:132px;overflow-y:auto;padding-right:2px;-webkit-overflow-scrolling:touch}.emb{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;min-width:38px;min-height:38px;padding:0;font-size:19px;line-height:1;cursor:pointer}
 textarea.ag{resize:none;overflow:hidden;line-height:1.4}textarea.ag.big{min-height:180px}textarea.ag.one{min-height:44px}
 .ncmt select{order:-1;flex:none;width:auto;max-width:38%;min-height:34px;padding:2px 4px;font-size:13px}
 .p-lad{display:flex;justify-content:space-between;align-items:center;margin:2px 0 6px;font-size:17px;line-height:1.2}.p-lad span{filter:grayscale(1);opacity:.5}.p-lad span.done{filter:none;opacity:.9}.p-lad span.on{filter:none;opacity:1;transform:scale(1.4)}
@@ -266,7 +266,7 @@ const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 const ratePill=e=>{const r=(e.comments||[]).map(x=>x.rating);if(!r.length)return e.rating?`<span class="pill wa">★ ${e.rating}/5</span>`:'';return`<span class="pill wa">★ ${(r.reduce((a,b)=>a+b,0)/r.length).toFixed(1)}/5 (${r.length})</span>`};
 const cmtHTML=e=>{const c=e.comments||[];return`<div class="col"><b class="sm">💬 Palaute (${c.length})</b>${c.map(x=>{const w=mem(x.memberId);return`<div class="card col" style="padding:10px"><div class="row sp"><span>${av(w,26)} <b>${esc(w.name)}</b> <span class="pill wa">${stars(x.rating)}</span></span><span class="sm">${fd(x.date)}${x.edited?' · muokattu':''}</span></div>${x.text?`<p style="white-space:pre-wrap">${esc(x.text)}</p>`:''}${x.media?.length?`<div class="row">${x.media.map(m=>m.type==='v'?`<video class="mi" controls preload="none" playsinline data-mid="${m.id}" data-n="${m.n}"></video>`:`<img class="mi" data-a="zoom" ${m.u?`src="${m.u}"`:`data-mid="${m.id}" data-n="${m.n}"`} alt="" title="${esc(m.name)}">`).join('')}</div>`:''}${isMe(x.memberId)?`<div class="row"><button class="btn" data-a="editc" data-id="${e.id}" data-c="${x.id}">✏️ Muokkaa</button><button class="btn" data-a="delc" data-id="${e.id}" data-c="${x.id}">🗑️ Poista palaute</button></div>`:''}</div>`}).join('')}</div>`};
 const cmsHTML=i=>{const cs=i.comments||[];if(!cs.length)return'';return`<div class="cms">${cs.length>3?`<div class="sm">… ${cs.length-3} aiempaa kommenttia (napauta lappua)</div>`:''}${cs.slice(-3).map(x=>{const u=mem(x.memberId);return`<div class="cm">${av(u,16)}<b>${esc(u.name)}:</b> ${esc(x.text)}${x.edited?' <i>(muokattu)</i>':''}</div>`}).join('')}</div>`};
-const EMO=['😀','😂','😍','😎','🥳','😢','👍','👏','🙏','❤️','🔥','🍺','🎉','☀️'];
+const EMO=['😀','😂','🤣','😊','😍','🥰','😎','🤩','🥳','😜','🤪','😏','🤔','🙄','😴','🥶','🥵','😱','😢','😭','😡','🤯','🤗','🫡','👍','👎','👏','🙌','🙏','💪','🤝','✌️','🤘','👀','🧠','❤️','💔','💯','🔥','⭐','✨','💥','🎉','🎊','🎂','🍺','🍻','🥂','🍷','🍹','🍕','🍔','🌭','🥩','🍗','🍳','🧇','🍫','🍦','☕','🧖','🛶','🎣','⛺','🏕️','🌲','🌅','☀️','🌈','❄️','⛄','🌊','🏖️','🚗','✈️','🚤','🎸','🎤','🎵','🎮','🎲','🎯','🏆','🥇','⚽','🏒','🎿','🔦','🔑','📸','💡','📅','📍','✅','❌','❓','❗','🦊','🐻','🐺','🦉','🐸','🐟','🦌'];
 const emoBar=()=>`<div class="emo">${EMO.map(e=>`<button type="button" class="emb" data-a="emo" data-e="${e}" aria-label="Lisää ${e}">${e}</button>`).join('')}</div>`;
 const ag=el=>{el.style.height='auto';el.style.height=Math.min(el.scrollHeight+2,+(el.dataset.max||260))+'px'};
 const ncBox=i=>`<form class="ncmt" data-f="icmt" data-id="${i.id}"><textarea name="text" id="nc-${i.id}" data-keep rows="1" class="ag one" data-max="150" placeholder="${isAdmin()?'Kommentoi ylläpitäjänä…':'Kommentoi nimellä '+esc((S.members.find(x=>x.id===meId())||{}).name||'')+'…'}" aria-label="Kommentoi ideaa"></textarea><button class="ncb" aria-label="Lähetä kommentti">➤</button>${whoIn()}<details class="emod"><summary aria-label="Emojit">😊 Emojit</summary>${emoBar()}</details></form>`;

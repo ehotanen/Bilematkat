@@ -483,21 +483,21 @@ M=null;draw();
 up.failed?toast('Idea lisättiin, mutta '+up.failed+' kuvaa ei tallentunut. Tarkista Firestoren säännöt (media).',9000):toast('Idea lisätty')}
 const CHK='megabileet-chat';let CH=[];try{CH=JSON.parse(localStorage.getItem(CHK)||'[]')}catch(e){}
 const chMe=()=>isAdmin()?'admin':meId();
-const chLive=()=>{const n=Date.now();return CH.filter(m=>m&&n-m.t<864e5)};
+const chLive=()=>{const n=Date.now();return CH.filter(m=>m&&n-m.t<6048e5)};
 const chSeen=()=>+(localStorage.getItem(CHK+'-seen-'+USER)||0);
 const chMark=()=>{try{localStorage.setItem(CHK+'-seen-'+USER,String(Date.now()))}catch(e){}};
 const chNew=()=>{const n=Date.now(),me=chMe(),sn=chSeen();return chLive().some(m=>n-m.t<36e5&&m.by!==me&&m.t>sn)};
 const chBtn=c=>{const n=chLive().length;return`<button class="${c}" data-a="chat" data-chb aria-label="Chat" title="Chat">💬<i class="cbd" style="${n?'':'display:none'}">${n}</i><i class="cnew" style="${chNew()?'':'display:none'}"></i></button>`};
 const chStore=()=>{CH=chLive();try{localStorage.setItem(CHK,JSON.stringify(CH))}catch(e){}};
 const chPaint=()=>{const n=chLive().length,nw=chNew();document.querySelectorAll('[data-chb]').forEach(b=>{const d=b.querySelector('.cbd'),w=b.querySelector('.cnew');if(d){d.textContent=n;d.style.display=n?'':'none'}if(w)w.style.display=nw?'':'none'});const c=document.getElementById('ch-cnt');if(c)c.textContent=n};
-const chTime=t=>{const d=new Date(t),hm=d.toLocaleTimeString('fi-FI',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===new Date().toDateString()?hm:'eilen '+hm};
+const chTime=t=>{const d=new Date(t),hm=d.toLocaleTimeString('fi-FI',{hour:'2-digit',minute:'2-digit'}),n=new Date();if(d.toDateString()===n.toDateString())return hm;const y=new Date(n);y.setDate(n.getDate()-1);return(d.toDateString()===y.toDateString()?'eilen':d.getDate()+'.'+(d.getMonth()+1)+'.')+' '+hm};
 let CHR=null;
 const chWho=b=>b==='admin'?'Admin':mem(b).name;
 const chRpHTML=()=>CHR?`<div class="chrp"><span>↩️ Vastaat: <b>${esc(chWho(CHR.by))}</b> – ${esc(CHR.text)}</span><button type="button" class="btn" data-a="chrepx" aria-label="Peruuta vastaus">✕</button></div>`:'';
 const chItems=()=>{const L=chLive().sort((a,b)=>a.t-b.t),me=chMe();return L.length?L.map(m=>{const w=m.by==='admin'?null:mem(m.by);return`<div class="chm${m.by===me?' me':''}"><div class="h">${w?av(w,20):'🛠️'}<b>${w?esc(w.name):'Admin'}</b><span>${chTime(m.t)}</span><button class="rp" data-a="chrep" data-id="${m.id}" aria-label="Vastaa" title="Vastaa">↩️</button>${(m.by===me||isAdmin())?`<button class="x" data-a="chdel" data-id="${m.id}" aria-label="Poista viesti">🗑️</button>`:''}</div>${m.rq?`<div class="chq">↩️ <b>${esc(chWho(m.rq.by))}</b>: ${esc(m.rq.text)}</div>`:''}<p>${esc(m.text)}</p></div>`}).join(''):'<div class="sm" style="margin:auto;text-align:center">Ei viestejä. Kirjoita ensimmäinen 👋</div>'};
 const chList=force=>{const el=document.getElementById('ch-list');if(!el)return;const atB=el.scrollHeight-el.scrollTop-el.clientHeight<80;el.innerHTML=chItems();if(atB||force)el.scrollTop=el.scrollHeight};
 const chPush=()=>{chStore();if(cloud.set&&cloud.ready)cloud.set(cloud.doc(cloud.db,'media','_chat'),{m:CH}).catch(()=>toast('Chatin tallennus pilveen epäonnistui'))};
-const chView=()=>wrapM(`💬 Chat (<span id="ch-cnt">${chLive().length}</span>)`,`<div class="sm">Viestit säilyvät 24 tuntia.</div><div id="ch-list" class="chl">${chItems()}</div><form data-f="chat" class="col"><div id="ch-rp">${chRpHTML()}</div><div class="chf"><textarea name="text" id="ch-in" data-keep rows="1" class="ag one" data-max="120" maxlength="500" placeholder="Kirjoita viesti…" aria-label="Viesti"></textarea><button class="btn p">Lähetä</button></div><details class="emod"><summary aria-label="Emojit">😊 Emojit</summary>${emoBar()}</details></form>`);
+const chView=()=>wrapM(`💬 Chat (<span id="ch-cnt">${chLive().length}</span>)`,`<div class="sm">Viestit säilyvät 1 viikon. Kun olemme hidasliikkeisiä :)</div><div id="ch-list" class="chl">${chItems()}</div><form data-f="chat" class="col"><div id="ch-rp">${chRpHTML()}</div><div class="chf"><textarea name="text" id="ch-in" data-keep rows="1" class="ag one" data-max="120" maxlength="500" placeholder="Kirjoita viesti…" aria-label="Viesti"></textarea><button class="btn p">Lähetä</button></div><details class="emod"><summary aria-label="Emojit">😊 Emojit</summary>${emoBar()}</details></form>`);
 setInterval(()=>{chPaint();if(M&&M.t==='chat')chList()},60000);
 document.addEventListener('keydown',e=>{const t=e.target;if(t&&t.id==='ch-in'&&e.key==='Enter'&&!e.shiftKey&&innerWidth>700){e.preventDefault();t.form.requestSubmit()}});
 const findMedia=id=>{if(!id)return null;for(const e of S.events.concat(S.ideas||[])){const l=(e.media||[]).concat(...(e.comments||[]).map(c=>c.media||[]));const m=l.find(x=>x.id===id);if(m)return m}return null};
